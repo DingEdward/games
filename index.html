@@ -132,6 +132,12 @@ small{letter-spacing:.18em;font-size:.84em}
 #tricks{color:#9cfce9;margin-top:.32em}
 #outcome.quick #go,#outcome.quick #stats,#outcome.quick .shortcuts,#outcome.quick #advice{display:none}
 #outcome.quick #verdict{font-size:clamp(34px,6vh,62px)}
+#tryExperiment{display:flex;align-items:center;gap:.7em;margin-top:1.1vh;padding:0 1em;height:clamp(38px,5.8vh,64px);font:400 clamp(16px,1.4vw,25px) Head,Impact,sans-serif;text-transform:uppercase;letter-spacing:.045em;text-decoration:none;color:#e8e1ff;background:#251e42ed;border:1px solid #7968ae;border-left:4px solid #b798ff}
+#tryExperiment svg{color:#c9b3ff;flex:none}
+#tryExperiment svg:last-child{margin-left:auto;width:1.1em}
+#tryExperiment:hover,#tryExperiment:focus-visible{color:white;background:#413269;border-color:#d8caff;outline:0}
+@media(max-height:550px){#tryExperiment{height:32px;font-size:15px}}
+@media(max-height:410px){#home h1{font-size:16vh}#home .details{margin:1.3vh 0}}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -167,6 +173,11 @@ small{letter-spacing:.18em;font-size:.84em}
 <div id="modes"><button data-level="0">Practice</button><button data-level="1">Lethal</button><button data-level="2">Apex</button></div>
 <div class="details"><select id="roomPick" aria-label="Starting room"></select><div id="summary"></div></div>
 <button id="start" class="primary"><svg><use href="#play"/></svg>Enter arena<span>↵</span></button>
+<a id="tryExperiment" href="./experimental/" onkeydown="if(event.key==='Enter')event.stopPropagation()">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8M10 3v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8"/></svg>
+Try Experimental Version
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a>
 <div class="links">
 <button id="controls"><svg><use href="#keys"/></svg>Controls</button>
 <button id="settings"><svg><use href="#tune"/></svg>Settings</button>
