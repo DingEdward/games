@@ -1,0 +1,35 @@
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="relic" aria-hidden="true"></canvas>
+<header class="labHead">
+  <span><svg viewBox="0 0 24 24"><path d="M8 3h8M10 3v7L4 20q0 1 1 1h14q1 0 1-1l-6-10V3M8 14h8"/></svg>Experimental build</span>
+  <a href="https://dingedward.github.io/games/" target="_blank" rel="noopener noreferrer">Original game<svg viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15M9 5H4v15h15v-5"/></svg></a>
+</header>
+<section class="launch">
+ <div class="brand"><i class="slashes"></i>Voltfall</div>
+ <h1>Blitz</h1>
+ <div id="modes"><button data-level="0">Practice</button><button data-level="1">Lethal</button><button data-level="2">Apex</button></div>
+ <div class="details"><select id="roomPick" aria-label="Starting room"></select><div id="summary"></div></div>
+ <button id="start" class="primary"><svg><use href="#play"/></svg>Try Experimental Version</button>
+ <div class="links">
+ <button id="controls"><svg><use href="#keys"/></svg>Controls</button>
+ <button id="settings"><svg><use href="#tune"/></svg>Settings</button>
+ </div>
+</section>
+<div id="forge">
+  <div id="weapons" role="group" aria-label="Starting weapon">
+    <button id="swordTab"><svg viewBox="0 0 24 24"><path d="m7 14 10-11 4-1-1 5-10 10M4 12l8 8m-5-4-5 5"/></svg>Sword</button>
+    <button id="starTab"><svg viewBox="0 0 24 24"><path d="m10 8 3-7 2 8 8 4-8 2-4 8-2-8-8-4Z"/><circle cx="12" cy="12" r="1.6"/></svg>Shuriken</button>
+  </div>
+  <div class="mod"><small id="starting">Weapon enchant</small><span id="runeCount"></span></div>
+  <div id="runes" role="group" aria-label="Weapon enchant"></div>
+  <div id="perk" aria-live="polite"></div>
+  <div class="forgeRoll">
+    <div class="forgeActions" role="group" aria-label="Optional enchant roll">
+      <button id="rollRune" type="button" aria-describedby="forgeOdds">Roll enchant</button>
+      <button id="equipRoll" type="button" disabled>Equip roll</button>
+    </div>
+    <p id="forgeOdds"></p>
+    <p id="rollResult" role="status" aria-atomic="true"></p>
+  </div>
+</div>
+<footer><svg viewBox="0 0 24 24"><path d="M6 3H18V9A6 6 0 0 1 6 9Z M6 5H2Q2 12 7 12 M18 5H22Q22 12 17 12 M12 15V20 M6 21H18"/></svg>Best streak <b id="best"></b><i></i>Highest room <b id="pb"></b></footer>
