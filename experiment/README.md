@@ -13,6 +13,8 @@ node --test experiment/test.mjs
 
 Open `experiment/dist/index.html` directly in a desktop browser. Pick a difficulty, starting weapon and enchant. Click **Try Experimental Version**. Use WASD and mouse, Shift to dash, click or F to attack, right click to focus, E to grapple, Q to return to the sword, R to retry, N to reroll, Esc to pause. The Controls panel includes movement details and guard intel.
 
+Pick an enchant directly, or try the free **Roll enchant** button for the selected weapon. **Equip roll** applies the result only when you choose. Rolls are 60% Common (Voltaic or Relay), 30% Rare (Rime or Eclipse), and 10% Legendary (Cinder or Phoenix). Rarity changes the odds, not the ability's strength; every enchant, including Plain, remains directly selectable. Legendary auras have golden embers. Rolls don't use currency or change your high scores.
+
 Each weapon retains its own enchant. Starting with shurikens gives you five seconds of active play. Every room still has the normal pickup, which respawns after ten seconds. Hold Tab to locate it. Pick Plain to turn off perks for a weapon. Settings lets you disable the animated in-game auras while keeping perks.
 
 | Sword | Effect |
