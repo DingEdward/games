@@ -1,3 +1,19 @@
+// These weights live in one place: the launcher displays the same odds it uses.
+const forgeOdds = [
+  { name: 'Common', weight: 60 },
+  { name: 'Rare', weight: 30 },
+  { name: 'Legendary', weight: 10 },
+];
+
+function rollEnchant(options, random = Math.random) {
+  let ticket = Math.floor(random() * 100);
+  for (const [tier, { weight }] of forgeOdds.entries()) {
+    if (ticket < weight) return options.find((rune) => rune.tier === tier);
+    ticket -= weight;
+  }
+  return undefined;
+}
+
 // One enchant per weapon. Use the game's kill path for arc hits so the
 // existing streaks, room transitions and hit feedback still run exactly once.
 function createLoadout(saved = {}) {
@@ -12,6 +28,7 @@ function createLoadout(saved = {}) {
   const arc = {
     id: 'arc',
     name: 'Voltaic',
+    tier: 0,
     color: '#52ffe4',
     fx: 1,
     icon: 'M14 2 4 14h7l-1 8 10-13h-7z',
@@ -20,6 +37,7 @@ function createLoadout(saved = {}) {
   const frost = {
     id: 'frost',
     name: 'Rime',
+    tier: 1,
     color: '#7ac6ff',
     fx: 2,
     icon: 'M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m13 9-4 1 1 4M4 14l4 1-1 4m13-9-4-1 1-4',
@@ -28,6 +46,7 @@ function createLoadout(saved = {}) {
   const flame = {
     id: 'fire',
     name: 'Cinder',
+    tier: 2,
     color: '#ff9855',
     fx: 3,
     icon: 'M12 2c1 6-7 7-7 13a7 7 0 0 0 14 0q0-4-3-7l-1 4Q16 6 12 2ZM12 14q-6 7 0 8 6-1 0-8Z',
@@ -36,6 +55,7 @@ function createLoadout(saved = {}) {
   const eclipse = {
     id: 'void',
     name: 'Eclipse',
+    tier: 1,
     color: '#c391ff',
     fx: 4,
     icon: 'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12ZM17 2v7m-3-3h6',
