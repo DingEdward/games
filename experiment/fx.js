@@ -12,12 +12,13 @@ function createEffects(hand, loadout) {
         tick: { value: 0 },
         pulse: { value: 0 },
         kind: { value: 1 },
+        gilded: { value: 0 },
       },
       vertexShader: `varying vec2 v;
         void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader: `varying vec2 v;
         uniform vec3 tone;
-        uniform float tick,pulse,kind;
+        uniform float tick,pulse,kind,gilded;
         float zig(float x){return abs(fract(x)*2.-1.)-.5;}
         void main(){
           vec2 p=v-.5;
@@ -52,7 +53,13 @@ function createEffects(hand, loadout) {
           }
           float glow=exp(-k*7.)*(.54+pulse*.6);
           float spiral=1.-smoothstep(.006,.034,abs(x-.24*f));
-          gl_FragColor=vec4(tone*(glow+spark*.77+spiral*.42),mask);
+          vec3 color=tone*(glow+spark*.77+spiral*.42);
+          if(gilded>.5){
+            float ember=smoothstep(.84,.98,sin(y*79.-speed*3.5))*smoothstep(.2,.65,sin(y*39.+speed));
+            float orbit=1.-smoothstep(.012,.066,abs(k-.41+.09*f));
+            color+=mix(tone,vec3(1.,.73,.31),.72)*ember*orbit*.9;
+          }
+          gl_FragColor=vec4(color,mask);
         }`,
     });
     material.forceSinglePass = true;
@@ -75,6 +82,7 @@ function createEffects(hand, loadout) {
     ]) {
       plane.material.uniforms.tone.value.set(rune.color);
       plane.material.uniforms.kind.value = rune.fx;
+      plane.material.uniforms.gilded.value = Number(rune.tier === 2);
     }
     hand.surface.tint.value.set(sword.fx ? sword.color : '#25ffe7');
     const hue = blade.material.uniforms.tone.value,
