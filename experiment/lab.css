@@ -1,0 +1,499 @@
+/* The launcher lives entirely inside the existing home state. */
+#home {
+  isolation: isolate;
+  overflow: hidden;
+  background: #090b17;
+  display: block;
+  padding: 0;
+  --ink: #050a15;
+}
+#home canvas {
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+#dust,
+#cover {
+  display: none;
+}
+#shade {
+  background: #040914e6;
+}
+.labHead,
+#home footer {
+  position: absolute;
+  left: 7.5vw;
+  right: 7.5vw;
+  display: flex;
+  align-items: center;
+}
+.labHead {
+  top: 4.4vh;
+  justify-content: space-between;
+  height: 44px;
+  right: calc(3.4vw + clamp(108px, 9vw, 150px));
+}
+.labHead span,
+.labHead a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 0.7em;
+  letter-spacing: 0.12em;
+  font: 600 clamp(12px, 1vw, 17px) Mono;
+  text-transform: uppercase;
+  color: #c4cfdd;
+}
+.labHead span {
+  color: #ffae73;
+}
+.labHead a {
+  letter-spacing: 0.04em;
+}
+.labHead a:is(:focus-visible, :hover) {
+  color: var(--mint);
+}
+.labHead svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+.labHead a svg {
+  width: 1.05em;
+}
+nav {
+  top: 4.4vh;
+  align-items: center;
+  height: 44px;
+}
+nav button {
+  background: #0b0f20bb;
+  border: 1px solid #c1dfff38;
+}
+#home section.launch {
+  position: absolute;
+  left: 7.5vw;
+  top: 49%;
+  transform: translateY(-50%);
+  margin: 0;
+  width: clamp(344px, min(34vw, 51vh), 630px);
+}
+.launch h1 {
+  font-size: clamp(138px, min(18.2vw, 26vh), 360px);
+  margin: 0.01em 0 0.15em -0.025em;
+  text-shadow:
+    0 0.03em #1a283a,
+    0 0.05em #090c1b;
+  line-height: 1.1;
+}
+.launch .brand {
+  font-size: clamp(18px, min(2vw, 3.8vh), 34px);
+}
+#modes {
+  gap: 5px;
+}
+#modes button {
+  font-size: clamp(16px, 1.38vw, 26px);
+  background: #171b2eee;
+  color: #c7c9d9;
+  border-color: #3a4057;
+}
+#modes button[aria-pressed='true'] {
+  color: var(--mint);
+  background: #113030fa;
+  border-color: var(--mint);
+}
+#modes button:hover,
+.links button:hover {
+  background: #16343f;
+  color: #fff;
+}
+#home .details {
+  margin: 2vh 0 3vh;
+  gap: 1.3em;
+}
+#roomPick,
+#prefs select {
+  appearance: none;
+  float: none;
+  background: #101725
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%2394a6c1' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    no-repeat right 0.65em center/.8em;
+  border: 1px solid #52627883;
+  color: #e2e8f5;
+  padding: 0.45em 2.1em 0.45em 0.7em;
+  font-size: clamp(13px, 1.03vw, 18px);
+}
+#prefs select {
+  float: right;
+  padding-block: 0.22em;
+  margin-top: -0.25em;
+}
+#summary {
+  font-size: clamp(12px, 1.03vw, 18px);
+  color: #c2ccda;
+}
+#start {
+  padding: 0 0.6em;
+  gap: 0.5em;
+  font-size: clamp(20px, min(1.85vw, 2.82vh), 35px);
+  justify-content: center;
+  letter-spacing: 0.035em;
+  height: clamp(54px, 8vh, 94px);
+}
+#start svg {
+  width: 1.12em;
+}
+#home .links {
+  gap: 6px;
+  margin-top: 7px;
+}
+.links button {
+  font-size: clamp(16px, 1.32vw, 24px);
+  background: #14192bee;
+}
+#home footer {
+  bottom: 5.2vh;
+  color: #afbdd1;
+  font-size: clamp(11px, 1vw, 18px);
+  white-space: nowrap;
+  gap: 0.8em;
+}
+#forge {
+  position: absolute;
+  left: 69.8%;
+  width: clamp(420px, 37vw, 680px);
+  bottom: 5.1vh;
+  transform: translateX(-50%);
+  background: linear-gradient(115deg, #0c1225f7, #080d1df7);
+  border: 1px solid #99bcd138;
+  box-shadow: 0 14px 42px #02030c80;
+  --pad: clamp(14px, 1.5vw, 27px);
+}
+#weapons {
+  display: flex;
+}
+#weapons button {
+  flex: 1;
+  justify-content: center;
+  background: #151b2c;
+  color: #b5becf;
+  font-size: clamp(17px, 1.45vw, 25px);
+  height: clamp(40px, 5.55vh, 65px);
+  border-bottom: 2px solid #59638066;
+}
+#weapons button[aria-pressed='true'] {
+  color: var(--mint);
+  background: #113033;
+  border-color: var(--mint);
+}
+#weapons svg {
+  height: 1.2em;
+  width: 1.2em;
+}
+.mod {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(12px, 2vh, 24px) var(--pad) 0;
+}
+.mod small,
+#runeCount {
+  color: #b6bfd4;
+  font: 600 clamp(11px, 0.92vw, 17px) Mono;
+  letter-spacing: 0.12em;
+}
+#runeCount {
+  font-weight: 400;
+  color: #95a6bf;
+}
+#runes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: clamp(8px, 1.25vh, 16px) var(--pad) 0;
+}
+#runes button {
+  position: relative;
+  flex-direction: column;
+  gap: 0.35em;
+  background: #151c2ed9;
+  height: clamp(61px, 8.6vh, 100px);
+  font-size: clamp(14px, 1.18vw, 22px);
+  border: 1px solid #333d53;
+  justify-content: center;
+  padding: 0;
+  color: #d4ddeb;
+}
+#runes svg {
+  width: 1.64em;
+  height: 1.64em;
+  color: var(--rune);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#runes button[aria-pressed='true'] {
+  color: var(--rune);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--rune) 13%, #050f18);
+}
+#runes button[aria-pressed='true'] svg {
+  filter: drop-shadow(0 0 7px currentColor);
+}
+#runes button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  border: 5px solid transparent;
+  border-right-color: currentColor;
+  border-top-color: currentColor;
+}
+#runes button:hover,
+#weapons button:hover {
+  background: #233044;
+}
+#perk {
+  line-height: 1.48;
+  font-size: clamp(13px, 1.03vw, 19px);
+  min-height: 3em;
+  margin: clamp(10px, 1.55vh, 23px) var(--pad) clamp(12px, 2vh, 24px);
+  color: #e1e8f5;
+}
+#forge .forgeRoll {
+  border-top: 1px solid #7183a94a;
+  margin: 0 var(--pad);
+  padding: clamp(8px, 1.2vh, 14px) 0 clamp(9px, 1.3vh, 16px);
+}
+.forgeActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#forge .forgeActions button {
+  justify-content: center;
+  gap: 0.35em;
+  min-height: 42px;
+  padding: 0.3em;
+  font-size: clamp(14px, 1.05vw, 19px);
+  border: 1px solid #4a8290;
+  color: #bdfff2;
+  background: #132c36;
+}
+#forge .forgeActions button:hover:not(:disabled) {
+  background: #205063;
+}
+#forge .forgeActions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#forgeOdds,
+#rollResult {
+  margin: 6px 0 0;
+  font-size: clamp(13px, 0.92vw, 16px);
+  line-height: 1.35;
+  color: #b6c2d7;
+}
+#rollResult {
+  margin-top: 4px;
+  min-block-size: 1.35em;
+  font-weight: 600;
+}
+#rollResult[data-tier='0'] { color: #bdf2df; }
+#rollResult[data-tier='1'] { color: #a9d3ff; }
+#rollResult[data-tier='2'] { color: #ffd39c; }
+
+#home button:focus-visible,
+nav button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+#infusion,
+#fpsReadout {
+  position: absolute;
+  left: 3.4vw;
+  bottom: calc(4vh + 26px);
+  font: 600 clamp(12px, 1vw, 17px) Mono;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+#infusion {
+  background: #070d1dc9;
+  padding: 0.55em 0.85em;
+  border-left: 3px solid currentColor;
+}
+#fpsReadout {
+  bottom: calc(4vh + 68px);
+  color: #dce6f7;
+  font-weight: 400;
+}
+#prefs label {
+  margin: 1.2em 0;
+}
+#help h3 {
+  font: 22px Head;
+  text-transform: uppercase;
+}
+#help b {
+  color: var(--mint);
+}
+#help dt,
+#help dd {
+  font-size: 14px;
+}
+@media (max-width: 1060px) {
+  #home section.launch,
+  .labHead,
+  #home footer {
+    left: 5vw;
+  }
+  #forge {
+    left: 71%;
+    width: 44vw;
+  }
+  .launch h1 {
+    font-size: 18vw;
+  }
+}
+@media (max-height: 680px) and (min-width: 851px) {
+  .launch h1 {
+    font-size: min(16vw, 23vh);
+    margin-bottom: 0.1em;
+  }
+  #home .details {
+    margin: 1.5vh 0 2vh;
+  }
+  .labHead,
+  nav {
+    top: 2.5vh;
+  }
+  #home footer,
+  #forge {
+    bottom: 3vh;
+  }
+  #runes button {
+    height: 54px;
+    gap: 0.2em;
+  }
+  #perk {
+    margin: 7px var(--pad);
+    min-height: 2.8em;
+  }
+  #forge .forgeActions button {
+    min-height: 38px;
+  }
+  #weapons button {
+    height: 36px;
+  }
+  .mod {
+    padding-top: 8px;
+  }
+  #start {
+    height: 46px;
+  }
+}
+@media (max-width: 850px), (max-height: 500px) {
+  #home {
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 0 0 24px;
+  }
+  #home canvas {
+    height: min(94vw, 490px);
+    width: 100%;
+    flex: none;
+  }
+  #home #sky {
+    mask-image: linear-gradient(#000 80%, transparent);
+  }
+  .labHead {
+    position: relative;
+    left: 0;
+    right: auto;
+    top: 0;
+    width: 100%;
+    min-height: 60px;
+    padding: 0 108px 0 4vw;
+  }
+  .labHead span,
+  .labHead a {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  nav {
+    top: 8px;
+    right: 3vw;
+  }
+  #home section.launch,
+  #forge,
+  #home footer {
+    position: relative;
+    inset: auto;
+    transform: none;
+    width: min(92vw, 480px);
+    flex: none;
+  }
+  #home section.launch {
+    margin-top: min(69vw, 355px);
+  }
+  #home .brand {
+    position: absolute;
+    top: max(-64vw, -335px);
+    left: 0;
+    font-size: clamp(12px, 3.5vw, 19px);
+  }
+  #home h1 {
+    position: absolute;
+    top: max(-60vw, -314px);
+    left: 0;
+    font-size: min(18vw, 90px);
+  }
+  #forge {
+    margin: 16px 0;
+  }
+  #home .details {
+    margin: 11px 0 14px;
+  }
+  #home footer {
+    justify-content: center;
+    gap: 0.58em;
+  }
+  #runes button {
+    font-size: 14px;
+    height: 60px;
+  }
+  #perk {
+    min-height: 0;
+  }
+  #start {
+    font-size: clamp(18px, 5vw, 23px);
+  }
+  #home .links button {
+    height: 40px;
+  }
+}
+@media (max-width: 440px) {
+  .labHead span {
+    max-width: 120px;
+  }
+  .labHead span svg {
+    flex: none;
+  }
+  .labHead a {
+    max-width: 78px;
+  }
+  #forge {
+    --pad: 10px;
+  }
+  .mod {
+    padding-top: 10px;
+  }
+  #runes {
+    gap: 4px;
+  }
+  #infusion {
+    font-size: 10px;
+  }
+}
